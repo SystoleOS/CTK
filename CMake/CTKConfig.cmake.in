@@ -124,3 +124,7 @@ SET(CTK_BUILD_TYPE @CTK_BUILD_TYPE_CONFIG@)
 
 # CTK external projects variables
 @CTK_SUPERBUILD_EP_VARS_CONFIG@
+
+set(DCMTK_DIR @DCMTK_DIR@)
+include(CMakeFindDependencyMacro)
+find_dependency(DCMTK)

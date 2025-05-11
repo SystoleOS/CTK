@@ -6,13 +6,6 @@ set(proj DCMTK)
 
 set(${proj}_DEPENDENCIES "")
 
-ExternalProject_Include_Dependencies(${proj}
-  PROJECT_VAR proj
-  DEPENDS_VAR ${proj}_DEPENDENCIES
-  EP_ARGS_VAR ${proj}_EXTERNAL_PROJECT_ARGS
-  USE_SYSTEM_VAR ${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj}
-  )
-
 # Let the user to chose whether to use libs installed in the system
 option(${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj} "Use installed ${proj} library in the system" OFF)
 mark_as_advanced(${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj})
@@ -26,6 +19,13 @@ endif()
 if(DEFINED DCMTK_DIR AND NOT EXISTS ${DCMTK_DIR})
   message(FATAL_ERROR "DCMTK_DIR variable is defined but corresponds to non-existing directory")
 endif()
+
+ExternalProject_Include_Dependencies(${proj}
+  PROJECT_VAR proj
+  DEPENDS_VAR ${proj}_DEPENDENCIES
+  EP_ARGS_VAR ${proj}_EXTERNAL_PROJECT_ARGS
+  USE_SYSTEM_VAR ${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj}
+  )
 
 if(NOT DEFINED DCMTK_DIR AND NOT ${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj})
   set(revision_tag "11972eaa4ecdbf3aab0f46eff78f33d7e2b16bfe") # patched-DCMTK-3.6.6_20210115
