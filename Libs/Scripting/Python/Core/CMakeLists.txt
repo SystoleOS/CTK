@@ -49,6 +49,15 @@ ctkMacroBuildLib(
   LIBRARY_TYPE ${CTK_LIBRARY_MODE}
   )
 
+# The public headers of this library include PythonQt and Python headers
+# (ctkAbstractPythonManager.h includes PythonQtPythonInclude.h), so projects
+# using it need their include directories, also from an installed CTK whose
+# CTKConfig.cmake only lists CTK's own include directory.
+target_include_directories(${PROJECT_NAME} PUBLIC
+  "$<BUILD_INTERFACE:${PYTHONQT_INCLUDE_DIR};${PYTHON_INCLUDE_DIRS}>"
+  "$<INSTALL_INTERFACE:${PYTHONQT_INCLUDE_DIR};${PYTHON_INCLUDE_DIRS}>"
+  )
+
 # Plugins
 #if(CTK_BUILD_QTDESIGNER_PLUGINS)
 #  add_subdirectory(Plugins)
