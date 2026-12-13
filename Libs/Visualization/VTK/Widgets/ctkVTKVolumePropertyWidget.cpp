@@ -195,6 +195,25 @@ vtkVolumeProperty* ctkVTKVolumePropertyWidget::volumeProperty()const
 }
 
 // ----------------------------------------------------------------------------
+int ctkVTKVolumePropertyWidget::currentComponent()const
+{
+  Q_D(const ctkVTKVolumePropertyWidget);
+  return d->CurrentComponent;
+}
+
+// ----------------------------------------------------------------------------
+void ctkVTKVolumePropertyWidget::setCurrentComponent(int component)
+{
+  Q_D(ctkVTKVolumePropertyWidget);
+  if (d->CurrentComponent == component)
+    {
+    return;
+    }
+  d->CurrentComponent = component;
+  this->updateFromVolumeProperty();
+}
+
+// ----------------------------------------------------------------------------
 void ctkVTKVolumePropertyWidget
 ::setVolumeProperty(vtkVolumeProperty* newVolumeProperty)
 {

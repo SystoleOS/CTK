@@ -54,6 +54,8 @@ public:
 
   vtkVolumeProperty* volumeProperty()const;
 
+  int currentComponent()const;
+
   bool isThresholdEnabled()const;
 
   bool isThresholdToggleVisible()const;
@@ -79,6 +81,8 @@ public:
 
 public Q_SLOTS:
   void setVolumeProperty(vtkVolumeProperty* volumeProperty);
+
+  void setCurrentComponent(int component);
 
   /// Move all the control points of the opacity and colors
   /// by a given offset.
